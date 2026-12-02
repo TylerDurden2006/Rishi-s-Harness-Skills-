@@ -57,7 +57,7 @@ def detect_targets(master_only: bool = False) -> list[Path]:
         profiles_dir = local_app / "hermes" / "profiles"
         if profiles_dir.exists():
             for prof in profiles_dir.iterdir():
-                if prof.is_dir():
+                if prof.is_dir() and not prof.name.startswith("."):
                     candidates.append(prof / "skills")
     else:
         candidates.append(home / ".hermes" / "skills")
