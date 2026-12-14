@@ -1,14 +1,12 @@
 # Rishi's Harness Skills
 
-A curated, zero-lag library of **25 high-signal agent skills** designed to stay useful as frontier models and coding harnesses improve. Every skill in this repository provides something a capable model cannot reliably derive from scratch — real scraped design systems, deterministic rendering engines, reverse-engineered capture scripts, curated databases, or strict editorial/verification protocols.
+A lean, singularity-ready library of **18 high-signal agent skills** designed to stay useful even as frontier models become super-capable. Every skill here encodes something raw model intelligence cannot replace: **local environment ground truth, deterministic scripts/ledgers, undocumented external platform quirks, or explicit human governance contracts** — zero capability crutches, zero outdated design templates.
 
-Compatible with **Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**, **Hermes Agent** (Windows, Linux, macOS, WSL), **Factory Droid**, and **Pi**.
+Compatible with **Antigravity**, **T3 Code**, **OpenAI Codex**, **OpenCode**, **Hermes Agent** (`default` + custom profiles on Windows, Linux, macOS), and **Claude Code** — all wired to **one live source of truth** with zero duplicate copies.
 
 ---
 
-## Quick Install (Any Device)
-
-### Option 1 — Universal Python Installer (Recommended, Zero Dependencies)
+## Quick Setup on Any New Device
 
 ```bash
 git clone https://github.com/TylerDurden2006/Rishi-s-Harness-Skills-.git
@@ -16,71 +14,70 @@ cd Rishi-s-Harness-Skills-
 python install.py
 ```
 
-By default, `install.py` installs all 25 skills into `~/.agents/skills` (read natively by Antigravity and OpenCode) and syncs any detected local harnesses (`~/.claude/skills`, `~/.codex/skills`, Hermes Agent on Windows/Linux/macOS, `~/.factory/skills`, `~/.pi/agent/skills`).
+### How `install.py` Wires Every Harness (Single Source of Truth)
+
+By default (`--link` mode, Python 3 stdlib only, zero dependencies), `install.py` eliminates drift across harnesses instead of copying duplicate folders everywhere:
+
+| Harness | Wiring | Result |
+|---|---|---|
+| **Canonical Root** (`~/.agents/skills`) | NTFS directory junction (Windows) or symlink (macOS/Linux) → `<repo>/skills` | `git pull` updates every harness at once |
+| **Codex** (CLI + Desktop + T3) | Native `~/.agents/skills` discovery (no copies into `~/.codex/skills`) | Zero double-loading; warns if old duplicates exist |
+| **Antigravity & T3 Code** | Links `~/.gemini/config/skills` → `~/.agents/skills` | Both standalone Antigravity and T3 Code read live |
+| **Claude Code** | Links `~/.claude/skills` → `~/.agents/skills` | Live sync with zero copies |
+| **OpenCode** (CLI + Desktop + T3) | Configures `skills.paths: ["~/.agents/skills"]` in `~/.config/opencode/opencode.jsonc` | Native live discovery |
+| **Hermes Agent** (`default` + profiles) | Adds `~/.agents/skills` to `skills.external_dirs` and sets `skills.create_dir` to `<hermes>/personal-skills` | Shared skills stay shielded from Hermes's auto-curator; Hermes-native skills stay isolated in `personal-skills` |
 
 Useful flags:
 
 ```bash
-python install.py --dry-run                                 # Preview destinations without writing
-python install.py --only design-taste-frontend grill-me     # Install specific skills only
-python install.py --target /custom/path/skills              # Install to one custom directory
-python install.py --master-only                             # Install only into ~/.agents/skills
-```
-
-### Option 2 — `npx skills` CLI
-
-```bash
-npx skills add TylerDurden2006/Rishi-s-Harness-Skills-
+python install.py --dry-run                             # Preview every change without modifying disk
+python install.py --copy                                # Copy into ~/.agents/skills instead of linking to the repo
+python install.py --only grill-me handoff               # Copy specific skills only into ~/.agents/skills
+python install.py --target /custom/path/skills          # Copy skills to one custom directory
+python install.py --master-only                         # Only set up ~/.agents/skills (skip harness wiring)
 ```
 
 ---
 
-## Skill Catalog (25 Skills)
+## Skill Catalog (18 Skills)
 
-### 1. Frontend, UI & Visual Architecture (7)
+### 1. Engineering Discipline, Alignment & Skill Authoring (7)
 
-| # | Skill | Purpose |
-|---|---|---|
-| 1 | [design-taste-frontend](skills/design-taste-frontend/SKILL.md) | Anti-slop frontend website design system, taste rules, and browser finish gate. |
-| 2 | [huashu-design](skills/huashu-design/SKILL.md) | High-fidelity HTML prototypes, slide decks, animations, and 3-direction choice workflow. |
-| 3 | [anatomy](skills/anatomy/SKILL.md) | Interactive isometric CAD-style machine diagrams with visual audit kit. |
-| 4 | [ui-ux-pro-max](skills/ui-ux-pro-max/SKILL.md) | Searchable local UI/UX intelligence database (styles, palettes, font pairings, UX guidelines, charts). |
-| 5 | [popular-web-designs](skills/popular-web-designs/SKILL.md) | 54 real company HTML/CSS design systems (Stripe, Linear, Vercel, etc.). |
-| 6 | [scrollcraft](skills/scrollcraft/SKILL.md) | Scroll-driven landing page timeline engine and GOP `-g 8` video scrubbing pipeline. |
-| 7 | [system-atlas](skills/system-atlas/SKILL.md) | Explorable isometric HTML architecture atlases + generated `SYSTEM.md` text twin. |
+| # | Skill | Mode | Purpose |
+|---:|---|---|---|
+| 1 | [grill-me](skills/grill-me/SKILL.md) | Auto | Adversarial pre-implementation interview in frontier rounds to surface hidden decisions before coding. |
+| 2 | [doubt-driven-development](skills/doubt-driven-development/SKILL.md) | Auto | Mid-build fresh-context adversarial review (`CLAIM → EXTRACT → DOUBT → RECONCILE`) to defeat in-session confirmation bias. |
+| 3 | [constraint-driven-development](skills/constraint-driven-development/SKILL.md) | Auto | Establishes a written numeric quality contract (`CONSTRAINTS.md`) + executable `scripts/quality-gate.mjs` diff-guard so autonomous agents cannot silently weaken tests or thresholds. |
+| 4 | [risky-changes](skills/risky-changes/SKILL.md) | Auto | Live-data measurement & verification gate (10–20+ real eval cases + owner approval) before shipping API, billing, pricing, quota, or default changes. |
+| 5 | [decisions](skills/decisions/SKILL.md) | **Manual-only** | Lists *only* the important choices the agent made during the session that it is genuinely unsure about, plus unconsidered alternatives. |
+| 6 | [handoff](skills/handoff/SKILL.md) | **Manual-only** | Generates a compact, verified state packet (Goal, DONE/PARTIAL/NOT STARTED, Decisions & Why, Traps/Dead Ends, File Pointers) for seamless transfers across harnesses or fresh sessions. |
+| 7 | [effective-agent-skills](skills/effective-agent-skills/SKILL.md) | Auto | Cross-harness `SKILL.md` authoring guide, YAML parser gotchas, and client invocation specs (`agents/openai.yaml`, progressive disclosure). |
 
-### 2. Visual Media, Creative Coding & Layout (6)
-
-| # | Skill | Purpose |
-|---|---|---|
-| 8 | [baoyu-infographic](skills/baoyu-infographic/SKILL.md) | Structured 21 layouts x 21 styles infographic generation matrix. |
-| 9 | [ascii-art](skills/ascii-art/SKILL.md) | Dot-lattice ASCII/pixel art engine turning photos/sculptures into looping HTML/MP4 animations (`0xSero/ascii-art`). |
-| 10 | [ascii-video](skills/ascii-video/SKILL.md) | Video/audio to colored ASCII MP4/GIF rendering pipeline. |
-| 11 | [manim-video](skills/manim-video/SKILL.md) | Manim CE 3Blue1Brown-style math and algorithm animations. |
-| 12 | [p5js](skills/p5js/SKILL.md) | Generative art, shaders, interactive visuals, and 3D p5.js sketches. |
-| 13 | [pretext](skills/pretext/SKILL.md) | DOM-free text layout engine for creative browser demos. |
-
-### 3. Browser, Scraping & Reverse-Engineered Web Capture (6)
+### 2. Browser Automation, Scraping & X Capture (6)
 
 | # | Skill | Purpose |
-|---|---|---|
-| 14 | [browser-harness](skills/browser-harness/SKILL.md) | Real browser control via CDP (clicks, typing, logged-in sessions, JS/bot-protected pages). |
-| 15 | [browser-automation](skills/browser-automation/SKILL.md) | Windows `cmd`-safe CDP invocation and no-consent Chrome launch recipe for `browser-use` / `browser-harness`. |
-| 16 | [blocked-page-recovery](skills/blocked-page-recovery/SKILL.md) | Automated fallback recovery (`recover_page.py`) for 403/429, paywalls, and WAF walls. |
-| 17 | [har-derived-api-client](skills/har-derived-api-client/SKILL.md) | Record site XHR traffic to HAR and synthesize a standalone HTTP client. |
-| 18 | [x-twitter-without-login](skills/x-twitter-without-login/SKILL.md) | Fetch X/Twitter posts and threads without login via syndication token math and CDX archive. |
-| 19 | [x-account-capture](skills/x-account-capture/SKILL.md) | CDP GraphQL capture of full X timelines, threads, articles, and filtered bookmarks. |
+|---:|---|---|
+| 8 | [browser-automation](skills/browser-automation/SKILL.md) | Windows-verified `cmd`-safe CDP invocation, PowerShell stderr workaround, and Chrome 136+ no-consent launch recipe for `browser-use` / `browser-harness`. |
+| 9 | [browser-harness](skills/browser-harness/SKILL.md) | Upstream CDP browser control reference (`browser-use/browser-harness`) + all 21 `interaction-skills/` guides (`shadow-dom`, `cross-origin-iframes`, `cookies`, `network-requests`, etc.). |
+| 10 | [blocked-page-recovery](skills/blocked-page-recovery/SKILL.md) | Recovery ladder + `recover_page.py` for 403/429, paywalls, WAFs, Wayback `id_` binary fetches, archive.today rotation, and NAT64 false blocks. |
+| 11 | [har-derived-api-client](skills/har-derived-api-client/SKILL.md) | `har_capture.py`, `har_capture_cdp.py`, and `har_to_client.py` to record browser XHR traffic and derive fast browserless HTTP clients. |
+| 12 | [x-account-capture](skills/x-account-capture/SKILL.md) | CDP GraphQL capture (`x_posts.py`, `x_bookmarks.py`, `to_markdown.py`) of full X timelines, threads, articles, and bookmarks with 24-hour Following feed fix. |
+| 13 | [x-twitter-without-login](skills/x-twitter-without-login/SKILL.md) | Logged-out X retrieval routes: syndication base36-π token math, guest-token caps, Wayback CDX + `note_tweet` 280-char repair, and `recover_tombstones.py`. |
 
-### 4. Writing, Verification, Experimentation & Offer Strategy (6)
+### 3. Research, Writing & Knowledge Workflows (3)
 
 | # | Skill | Purpose |
-|---|---|---|
-| 20 | [grounded-citations](skills/grounded-citations/SKILL.md) | Verifiable source ledger (`sources.py`) grounding every claim to checked URLs and local files. |
-| 21 | [simple-english](skills/simple-english/SKILL.md) | ASD-STE100 Issue 9 Simplified Technical English for clear, direct technical and prose writing. |
-| 22 | [autoresearch](skills/autoresearch/SKILL.md) | Autonomous experiment loop with MAD-based statistical confidence and git branch isolation. |
-| 23 | [grill-me](skills/grill-me/SKILL.md) | Adversarial plan interview to stress-test assumptions and uncover gaps before implementation. |
-| 24 | [bleeding-neck-qualifier](skills/bleeding-neck-qualifier/SKILL.md) | Pain-severity qualification filter to test whether a market problem is a true bleeding-neck need. |
-| 25 | [cold-offer-validation](skills/cold-offer-validation/SKILL.md) | Empirical cold-offer red-team and short-window full-payment sale validation framework. |
+|---:|---|---|
+| 14 | [grounded-citations](skills/grounded-citations/SKILL.md) | Deterministic `sources.py` citation ledger (`url → [n]`) + verbatim-quote `--evidence` verification for high-stakes research reports. |
+| 15 | [simple-english](skills/simple-english/SKILL.md) | ASD-STE100 Issue 9 Simplified Technical English for clear, direct technical documentation and vault prose. |
+| 16 | [notebookLM](skills/notebookLM/SKILL.md) | Gemini Notebook (`nlm`) CLI and MCP guide: notebooks, sources, audio overviews, reports, quizzes, slides, and research automation. |
+
+### 4. Offer & Business Strategy (2)
+
+| # | Skill | Purpose |
+|---:|---|---|
+| 17 | [bleeding-neck-qualifier](skills/bleeding-neck-qualifier/SKILL.md) | Pain-severity qualification filter (14-day rule + instant disqualifiers) to test whether a market problem is a true bleeding-neck need. |
+| 18 | [cold-offer-validation](skills/cold-offer-validation/SKILL.md) | Empirical cold-offer red-team, payment-rail hold traps, regulatory payer line, and short-window full-payment sale validation framework. |
 
 ---
 
@@ -88,7 +85,7 @@ npx skills add TylerDurden2006/Rishi-s-Harness-Skills-
 
 ```text
 .
-├── README.md        # Categorized catalog & setup guide
-├── install.py       # Cross-platform Python 3 stdlib installer
-└── skills/          # Flat Agent Skills root (each skill has SKILL.md + bundled scripts/references/assets)
+├── README.md        # Categorized catalog & single-source-of-truth setup guide
+├── install.py       # Cross-platform Python 3 stdlib installer (links + config wiring)
+└── skills/          # Flat Agent Skills root (each skill has SKILL.md + bundled scripts/references)
 ```

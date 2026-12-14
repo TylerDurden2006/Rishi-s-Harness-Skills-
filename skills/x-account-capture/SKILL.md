@@ -118,6 +118,8 @@ buys rate limiting, not coverage.
 
 ## Pitfalls, each one learned the hard way
 
+- **Search navigation triggers the account wall.** Replaying X's own Home/UserTweets page requests is safe, but rapid navigations to `x.com/search?...&f=live` (one per time bucket) trip Cloudflare and land on `x.com/account/access` — for the whole profile, not just search. Capture the home timeline or profiles; do not drive search in a loop. If `/account/access` appears, stop: further automation deepens the wall.
+
 - **404 is not the end.** A rotated query id returns 404 and truncates the
   capture silently, at a plausible-looking post count. The script replays the
   page's own observed request, which cannot go stale.
@@ -137,6 +139,12 @@ buys rate limiting, not coverage.
   real post from another account's section.
 - **Order by snowflake id.** `created_at` strings ("Mon Nov 02 ...") sort
   lexicographically and produce a wrong, silent order.
+- **The ranked Following feed cannot be walked to 24 hours.** `HomeLatestTimeline`
+  with `enableRanking: true` recycles a shallow pool: 80 pages yielded 267 unique
+  posts and never passed ~10 hours back, with pages repeating the same timestamps.
+  Set `variables.enableRanking = false` and drop `seenTweetIds`; the same request
+  then returns ~100 rows per page and walks back chronologically (4,200 posts in
+  45 pages). This is the only reliable way to read a full day of the Following tab.
 - **Page size is 20, not `count`.** Timelines return 20 per page whatever you
   ask for; bookmarks return 40.
 - **Rate limits arrive around 50 requests.** 429 is handled with a 180s backoff

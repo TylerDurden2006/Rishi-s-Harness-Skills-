@@ -92,7 +92,7 @@ Worse, the harness then **kills the browser it launched** (`admin.py` → `_clea
 
 ```powershell
 Start-Process -FilePath "C:\Program Files\Google\Chrome\Application\chrome.exe" -ArgumentList `
-  '--remote-debugging-port=9333','--user-data-dir=$env:TEMP\bu\chromeprofile','--no-first-run','--no-default-browser-check'
+  '--remote-debugging-port=9333','--user-data-dir=C:\Users\3WIN\AppData\Local\Temp\bu\chromeprofile','--no-first-run','--no-default-browser-check'
 # wait until 127.0.0.1:9333 is listening
 $env:BU_CDP_URL = "http://127.0.0.1:9333"
 ```
