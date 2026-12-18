@@ -1,6 +1,6 @@
 # Rishi's Harness Skills
 
-A lean, singularity-ready library of **18 high-signal agent skills** designed to stay useful even as frontier models become super-capable. Every skill here encodes something raw model intelligence cannot replace: **local environment ground truth, deterministic scripts/ledgers, undocumented external platform quirks, or explicit human governance contracts** — zero capability crutches, zero outdated design templates.
+A lean, singularity-ready library of **20 high-signal agent skills** designed to stay useful even as frontier models become super-capable. Every skill here encodes something raw model intelligence cannot replace: **local environment ground truth, deterministic scripts/ledgers, undocumented external platform quirks, or explicit human governance contracts** — zero capability crutches, zero outdated design templates.
 
 Compatible with **Antigravity**, **T3 Code**, **OpenAI Codex**, **OpenCode**, **Hermes Agent** (`default` + custom profiles on Windows, Linux, macOS), and **Claude Code** — all wired to **one live source of truth** with zero duplicate copies.
 
@@ -39,7 +39,7 @@ python install.py --master-only                         # Only set up ~/.agents/
 
 ---
 
-## Skill Catalog (18 Skills)
+## Skill Catalog (20 Skills)
 
 ### 1. Engineering Discipline, Alignment & Skill Authoring (7)
 
@@ -78,6 +78,13 @@ python install.py --master-only                         # Only set up ~/.agents/
 |---:|---|---|
 | 17 | [bleeding-neck-qualifier](skills/bleeding-neck-qualifier/SKILL.md) | Pain-severity qualification filter (14-day rule + instant disqualifiers) to test whether a market problem is a true bleeding-neck need. |
 | 18 | [cold-offer-validation](skills/cold-offer-validation/SKILL.md) | Empirical cold-offer red-team, payment-rail hold traps, regulatory payer line, and short-window full-payment sale validation framework. |
+
+### 5. GitHub & PR Workflow (2)
+
+| # | Skill | Purpose |
+|---:|---|---|
+| 19 | [catch-up](skills/catch-up/SKILL.md) | Triggers on "catch up" / "catch me up": drops and cleans up obsolete work on an old thread, or modernizes the branch and summarizes where it stands. |
+| 20 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | Formats agent-authored GitHub comments with model attribution and a direct, grounded style. Required by `catch-up` for every GitHub comment. |
 
 ---
 
