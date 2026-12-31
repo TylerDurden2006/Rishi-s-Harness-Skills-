@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: "Adversarial plan interview before implementation."
+description: "Stress-test plans, designs, and ideas through adversarial questioning before building. Use when planning software, architectures, schemas, migrations, or complex changes, or when the user says 'grill me' or 'interview my plan'."
 version: 2.0.0
 author: "Rafael Zendron (rafaumeu) + Matt Pocock (mattpocock/skills, grilling) + Hermes Agent"
 license: MIT

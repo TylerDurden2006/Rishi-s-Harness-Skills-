@@ -1,6 +1,6 @@
 ---
 name: grounded-citations
-description: "Ground answers and documents in cited, verifiable sources."
+description: "Ground factual answers, research reports, and prose documents in ledger-backed cited sources and verbatim quotes. Use when writing from outside sources, synthesizing web research, or checking factual claims."
 version: 1.2.0
 author: Hermes Agent + Teknium
 license: MIT
