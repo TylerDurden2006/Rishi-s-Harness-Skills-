@@ -2,7 +2,7 @@
 
 A lean library of **12 high-signal agent skills** built for cross-harness reuse. Each skill encodes something raw model ability cannot replace: **human prose craft, local tool integration, deterministic scripts/ledgers, upstream browser control, or explicit review and quality contracts**.
 
-Compatible with **Antigravity**, **T3 Code**, **OpenAI Codex**, **OpenCode**, **Hermes Agent** (`default` + custom profiles on Windows, Linux, macOS), and **Claude Code** — all wired to **one live source of truth** with zero duplicate copies.
+Compatible with **Antigravity**, **T3 Code**, **OpenAI Codex**, **OpenCode**, **Pi**, **Factory**, and **Hermes Agent** (`default` + custom profiles on Windows, Linux, macOS) — all wired to **one live source of truth** with zero duplicate copies.
 
 ---
 
@@ -23,7 +23,8 @@ By default (`--link` mode, Python 3 stdlib only, zero dependencies), `install.py
 | **Canonical Root** (`~/.agents/skills`) | NTFS directory junction (Windows) or symlink (macOS/Linux) → `<repo>/skills` | `git pull` updates every harness at once |
 | **Codex** (CLI + Desktop + T3) | Native `~/.agents/skills` discovery (no copies into `~/.codex/skills`) | Zero double-loading; warns if old duplicates exist |
 | **Antigravity & T3 Code** | Links `~/.gemini/config/skills` → `~/.agents/skills` | Both standalone Antigravity and T3 Code read live |
-| **Claude Code** | Links `~/.claude/skills` → `~/.agents/skills` | Live sync with zero copies |
+| **Pi** | Links `~/.pi/agent/skills` → `~/.agents/skills` | Live sync with zero copies |
+| **Factory** | Links `~/.factory/skills` → `~/.agents/skills` | Live sync with zero copies |
 | **OpenCode** (CLI + Desktop + T3) | Configures `skills.paths: ["~/.agents/skills"]` in `~/.config/opencode/opencode.jsonc` | Native live discovery |
 | **Hermes Agent** (`default` + profiles) | Adds `~/.agents/skills` to `skills.external_dirs` and sets `skills.create_dir` to `<hermes>/personal-skills` | Shared skills stay shielded from Hermes's auto-curator; Hermes-native skills stay isolated in `personal-skills` |
 
@@ -39,7 +40,7 @@ python install.py --master-only                         # Only set up ~/.agents/
 
 ### Automatic Skill Triggering
 
-Add this block to each harness's global instruction file (`~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, and project `AGENTS.md`) so agents load relevant skills at the start of every run without waiting to be asked:
+Add this block to each harness's global instruction file (`~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`, and project `AGENTS.md`) so agents load relevant skills at the start of every run without waiting to be asked:
 
 ```markdown
 ## Autonomous Skill, MCP & Tool Selection

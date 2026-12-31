@@ -6,7 +6,8 @@ Uses Python 3 stdlib only (Windows, macOS, Linux).
 Default mode (--link):
   1. Links ~/.agents/skills -> <repo>/skills (NTFS junction on Windows, symlink on POSIX)
      so `git pull` updates every harness immediately.
-  2. Links Antigravity (~/.gemini/config/skills) and Claude (~/.claude/skills) -> ~/.agents/skills.
+  2. Links Antigravity (~/.gemini/config/skills), Pi (~/.pi/agent/skills), and Factory
+     (~/.factory/skills) -> ~/.agents/skills.
   3. Leaves Codex (~/.codex/skills) clean because Codex discovers ~/.agents/skills natively
      (warns if duplicate copies exist in ~/.codex/skills).
   4. Configures Hermes Agent (default + all non-hidden profiles) to mount ~/.agents/skills via
@@ -295,10 +296,15 @@ def main():
     if gemini_cfg.exists():
         create_dir_link(gemini_cfg / "skills", master, backup_root, dry_run=args.dry_run)
 
-    # Claude Code
-    claude_dir = home / ".claude"
-    if claude_dir.exists():
-        create_dir_link(claude_dir / "skills", master, backup_root, dry_run=args.dry_run)
+    # Pi Agent
+    pi_agent_dir = home / ".pi" / "agent"
+    if pi_agent_dir.exists():
+        create_dir_link(pi_agent_dir / "skills", master, backup_root, dry_run=args.dry_run)
+
+    # Factory
+    factory_dir = home / ".factory"
+    if factory_dir.exists():
+        create_dir_link(factory_dir / "skills", master, backup_root, dry_run=args.dry_run)
 
     # Codex (native ~/.agents/skills discovery)
     codex_skills = home / ".codex" / "skills"
