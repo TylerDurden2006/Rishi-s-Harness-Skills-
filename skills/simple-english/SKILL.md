@@ -1,6 +1,6 @@
 ---
 name: simple-english
-description: 'Write, rewrite, or edit prose and Markdown files so they read like a sharp, pleasant human writer instead of an AI bot. Use whenever creating, rewriting, or polishing docs, notes, essays, reports, guides, emails, posts, stories, or persuasive copy. Skip for raw code, configs, data-only tables, or verbatim logs/transcripts.'
+description: 'Default writing skill for all human-facing prose and Markdown files. Use automatically whenever creating, drafting, rewriting, summarizing, or editing docs, notes, essays, reports, guides, memos, READMEs, emails, posts, scripts, stories, or persuasive copy so they read like a sharp human writer instead of an AI bot. Skip for raw code, configs, data-only tables, or verbatim logs/transcripts.'
 ---
 
 # Simple English: Human Prose Craft

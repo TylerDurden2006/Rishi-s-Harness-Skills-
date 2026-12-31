@@ -40,12 +40,13 @@ python install.py --master-only                         # Only set up ~/.agents/
 
 ### Automatic Skill Triggering
 
-Add this block to each harness's global instruction file (`~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`, and project `AGENTS.md`) so agents load relevant skills at the start of every run without waiting to be asked:
+Add this block to each harness's global instruction file (`~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.factory/AGENTS.md`, Hermes `SOUL.md`, and project `AGENTS.md`) so agents load relevant skills at the start of every run without waiting to be asked:
 
 ```markdown
 ## Autonomous Skill, MCP & Tool Selection
 - At the start of every run, automatically inspect the available shared skills (in `~/.agents/skills`), MCP servers, and tools, and load and apply every relevant skill without waiting for the user to ask or name it (respecting manual-only skills such as `decisions`).
-- Automatically apply `simple-english` whenever creating, rewriting, or editing prose or Markdown files, `browser-harness` for interactive browser work, `grill-me` for software/system planning, and `grounded-citations` for source-grounded research.
+- **Default writing rule (`simple-english`, always on):** Automatically load and apply `simple-english` (including its `scripts/prose_audit.py` audit pass before saving) whenever creating, drafting, rewriting, or editing any prose or Markdown file (skip only for raw code, configs, data-only tables, or verbatim logs/transcripts).
+- Automatically use `browser-harness` for interactive browser work, `grill-me` for software/system planning, `grounded-citations` for source-grounded research, and any other matching shared skill (`doubt-driven-development`, `effective-agent-skills`, `risky-changes`, `constraint-driven-development`, `notebookLM`, `hex`, `catch-up`).
 - Do not ask the user to choose which skill, MCP server, or tool to use for a task.
 - Before executing, briefly tell the user which skill(s), MCP server(s), and key tool(s) you are going to use (one concise line each).
 ```
