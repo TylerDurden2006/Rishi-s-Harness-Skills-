@@ -75,7 +75,7 @@ Add this block to each harness's global instruction file (`~/.gemini/GEMINI.md`,
 | # | Skill | Purpose |
 |---:|---|---|
 | 8 | [grounded-citations](skills/grounded-citations/SKILL.md) | Deterministic `sources.py` citation ledger (`url -> [n]`) + verbatim-quote `--evidence` verification for high-stakes research reports. |
-| 9 | [simple-english](skills/simple-english/SKILL.md) | Human-writer prose craft synthesized from 21 writing, rhetoric, storytelling, behavioral psychology, and copywriting books (`clarity-and-style`, `sentence-and-rhythm`, `structure-and-argument`, `storytelling-and-voice`, `persuasion-and-psychology`, `revision-checklist`). |
+| 9 | [simple-english](skills/simple-english/SKILL.md) | Human-writer prose craft synthesized from 21 writing, rhetoric, storytelling, behavioral psychology, and copywriting books, paired with a zero-dependency `scripts/prose_audit.py` diagnostic (`clarity-and-style`, `sentence-and-rhythm`, `structure-and-argument`, `storytelling-and-voice`, `persuasion-and-psychology`, `revision-checklist`). |
 | 10 | [notebookLM](skills/notebookLM/SKILL.md) | Gemini Notebook (`nlm`) CLI and MCP guide: notebooks, sources, audio overviews, reports, quizzes, slides, and research automation. |
 | 11 | [hex](skills/hex/SKILL.md) | Local CLI and MCP guide for Hex dictation history, meeting transcripts, vocabulary management, and file transcription. |
 
